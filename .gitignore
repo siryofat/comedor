@@ -31,3 +31,6 @@ coverage/
 
 # wrangler local state
 .wrangler/
+
+# workers variables
+.dev.vars*

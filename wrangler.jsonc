@@ -1,11 +1,19 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "comedor",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
+    // Let the worker handle its own routes before the asset layer answers (404 page / 405).
+    "run_worker_first": ["/__check/*"],
   },
+  "triggers": {
+    "crons": ["0 6 * * mon-fri", "0 7 * * mon-fri"],
+  },
+  "observability": { "enabled": true },
   "routes": [{ "pattern": "comedor.programandoando.dev", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false,

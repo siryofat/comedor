@@ -1,0 +1,19 @@
+name: Check Telegram secrets
+on:
+  workflow_dispatch:
+    inputs:
+      send:
+        description: Also send a test message to the chat
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Call the deployed worker's check endpoint
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: bash scripts/check-telegram.sh ${{ inputs.send && '--send' || '' }}

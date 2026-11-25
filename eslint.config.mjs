@@ -13,6 +13,7 @@ const setupRules = [
       'coverage/**',
       '.wrangler/**',
       '.agents/**',
+      'worker-configuration.d.ts',
     ],
   },
   {
